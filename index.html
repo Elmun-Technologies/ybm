@@ -289,10 +289,12 @@ function thanks(fx){const d=S.done,o=!!d;$('site').hidden=o;$('rahmat').hidden=!
  $('tels').innerHTML=ph.map(p=>`<li><a href="tel:${p.replace(/ /g,'')}">${p}</a><button type="button" data-cp="${p}">Nusxa olish</button></li>`).join('');
  if(fx){$('ty').focus({preventScroll:true});const b=document.querySelector('.big');b.B.flap(6,280);if(!calm)b.animate([{transform:'translate(-60vw,50vh) rotate(-16deg)'},{transform:'translate(18vw,-6vh) rotate(8deg)',offset:.7},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.7,.2,1)'})}}
 let uyg=false;const isit=()=>{if(uyg||!CFG.endpoint||NAMUNA)return;uyg=true;fetch(CFG.endpoint,{mode:'no-cors'}).catch(()=>{})};
-const qz=$('qz'),open=()=>{isit();if(!qz.open){qz.showModal();document.body.classList.add('lock');px('trackCustom','FormOpen')}draw(1)},shut=()=>{if(qz.open)qz.close();document.body.classList.remove('lock')};
+/* Biznes yoshi va lavozim javobi qulflamaydi: qayta ochsa, o‘sha savoldan davom etadi. Faqat yosh qat’iy */
+const yech=()=>{const r=S.stop;if(r!=='biz'&&r!=='rol')return;S.stop='';delete A()[r];S.i=r==='biz'?0:1;S.back=false};
+const qz=$('qz'),open=yangi=>{isit();if(!qz.open){if(yangi)yech();qz.showModal();document.body.classList.add('lock');px('trackCustom','FormOpen')}draw(1)},shut=()=>{if(qz.open)qz.close();document.body.classList.remove('lock')};
 qz.addEventListener('close',()=>document.body.classList.remove('lock'));$('x').addEventListener('click',shut);
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
-$('heroq').innerHTML=OP.biz.map(o=>`<button type="button">${o}</button>`).join('');$('heroq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!S.stop){A().biz=b.textContent;S.i=0;S.back=false;if(STEP[0].c()!=='-')S.i=1}open()});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(1)));
+$('heroq').innerHTML=OP.biz.map(o=>`<button type="button">${o}</button>`).join('');$('heroq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;yech();if(!S.stop){A().biz=b.textContent;S.i=0;S.back=false;if(STEP[0].c()!=='-')S.i=1}open()});
 const F=$('form');
 F.addEventListener('input',e=>{const t=e.target;if(t.id==='tel'){let d=dig(t.value);if(t.value.trim().startsWith('+')||d.length>9)d=d.replace(/^998/,'');A().tel=d.slice(0,9);t.value='+998 '+fmt(d)}
  else if(t.id==='tug'){A().tug=dig(t.value).slice(0,8);t.value=dfm(A().tug);aged();const y=yosh();if(y>=CFG.minAge&&y<=CFG.maxAge&&!S.stop){live();return next()}}else if(/^k\d$/.test(t.id))S[t.id]=t.checked;else if(t.name)A()[t.name]=t.value;const r=$('er');if(r)r.textContent='';live()});
@@ -300,7 +302,7 @@ let ptr=false;F.addEventListener('pointerdown',()=>ptr=true);F.addEventListener(
 const otish=t=>{const s=STEP[S.i];if(!s||!s.auto||!s.auto.split(' ').includes(t.name))return;A()[t.name]=t.value;if(ptr&&s.auto.split(' ').every(k=>A()[k])){live();next()}};
 F.addEventListener('click',e=>{if(e.target.type==='radio')otish(e.target)});F.addEventListener('change',e=>{if(e.target.tagName==='SELECT')otish(e.target)});
 F.addEventListener('submit',e=>{e.preventDefault();next()});
-F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;if(x==='ozgart'){const r=S.stop;S.stop='';delete A()[r];S.i=r==='biz'?0:1;S.back=false;draw(1)}if(x==='back'){S.i=S.back?N-1:S.i-1;S.back=false;draw(1)}if(x==='reset'){S={i:0,a:{},stop:'',back:false,done:null};draw(1)}});
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;if(x==='ozgart'){yech();draw(1)}if(x==='back'){S.i=S.back?N-1:S.i-1;S.back=false;draw(1)}if(x==='reset'){S={i:0,a:{},stop:'',back:false,done:null};draw(1)}});
 $('tels').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Nusxa olindi'}catch{b.textContent='Olinmadi'}setTimeout(()=>b.textContent='Nusxa olish',1800)});
 addEventListener('hashchange',()=>{if(S.done&&location.hash!=='#rahmat'){S={i:0,a:{},stop:'',back:false,done:null};thanks();draw();intro()}});
 /* Video: o‘z domenimizda ichkarida, namunada YouTube’da ochiladi */
