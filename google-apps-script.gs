@@ -24,9 +24,9 @@ const BIZ_OK = ['6 oy – 1 yil', '1–3 yil', '3 yildan ko‘p'];
 const ROL_OK = ['Egasi yoki asoschisi', 'Hammuassis', 'Direktor'];
 
 const COLUMNS = [
-  ['id', 'Ariza'], ['kelgan', 'Vaqt (Toshkent)'], ['status', 'Holat'], ['izoh', 'Menejer izohi'], ['ism', 'Ism, familiya'], ['tel', 'Telefon'],
+  ['id', 'Ariza'], ['kelgan', 'Vaqt (Toshkent)'], ['status', 'Holat'], ['izoh', 'Menejer izohi'], ['daraja', 'Daraja'], ['ism', 'Ism, familiya'], ['tel', 'Telefon'],
   ['vaqt', 'Qo‘ng‘iroq vaqti'], ['yosh', 'Yosh'], ['tug', 'Tug‘ilgan sana'], ['biz', 'Biznes yoshi'], ['rol', 'Lavozim'],
-  ['soha', 'Soha'], ['hudud', 'Hudud'], ['pul', 'Oylik aylanma, so‘m'], ['dard', 'Asosiy muammo'],
+  ['soha', 'Soha'], ['hudud', 'Hudud'], ['xodim', 'Xodimlar'], ['pul', 'Oylik aylanma, so‘m'], ['dard', 'Asosiy muammo'],
   ['hamjamiyat', 'Hamjamiyat haqida so‘radi'], ['rozilik', 'Rozilik'],
   ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'],
   ['utm_content', 'utm_content'], ['utm_term', 'utm_term'], ['fbclid', 'fbclid'],
@@ -81,7 +81,18 @@ function tekshir(d) {
   if (ROL_OK.indexOf(d.rol) < 0) return 'rol';
   if (!/^\+998\d{9}$/.test(String(d.tel || ''))) return 'malumot';
   if (String(d.ism || '').trim().split(/\s+/).length < 2 || !d.rozilik) return 'malumot';
+  d.daraja = daraja(d);
   return '';
+}
+
+/**
+ * Lid darajasi, mijoz portreti bo'yicha. Arizani to'xtatmaydi, faqat qo'ng'iroq navbatini ko'rsatadi.
+ * A: 5+ xodim va 50 mln+ aylanma. B: 2+ xodim va 30 mln+ aylanma. C: qolganlar.
+ */
+function daraja(d) {
+  const x = ['Faqat o‘zim', '2–4 kishi', '5–10 kishi', '10 dan ko‘p'].indexOf(d.xodim);
+  const p = ['30 mln gacha', '30–50 mln', '50–150 mln', '150–500 mln', '500 mln dan ko‘p'].indexOf(d.pul);
+  return x >= 2 && p >= 2 ? 'A' : x >= 1 && p >= 1 ? 'B' : 'C';
 }
 
 /** 'kk.oo.yyyy' -> to'liq yosh (Toshkent sanasi bo'yicha). Noto'g'ri sana: null */
@@ -113,7 +124,7 @@ function telegramga(d) {
   const tel = String(d.tel).replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, '+998 $1 $2 $3 $4');
   const manba = [d.utm_source, d.utm_campaign, d.utm_content].filter(Boolean).join(' / ');
   const matn = [
-    (d.test ? '🧪 <b>SINOV ARIZASI</b> ' : d.vaqt === 'Hozir' ? '🔥 <b>HOZIR QO‘NG‘IROQ KUTYAPTI</b> ' : '🟣 <b>Yangi ariza</b> ') + esc(d.id),
+    (d.test ? '🧪 <b>SINOV ARIZASI</b> ' : d.vaqt === 'Hozir' ? '🔥 <b>HOZIR QO‘NG‘IROQ KUTYAPTI</b> ' : '🟣 <b>Yangi ariza</b> ') + esc(d.id) + ' | daraja <b>' + esc(d.daraja) + '</b>',
     '',
     '👤 <b>' + esc(d.ism) + '</b>, ' + esc(d.yosh) + ' yosh',
     '📞 ' + esc(tel),
@@ -121,6 +132,7 @@ function telegramga(d) {
     '',
     '🏢 ' + esc(d.soha) + ', ' + esc(d.hudud) + ' (' + esc(d.rol) + ')',
     '📅 Biznesi: ' + esc(d.biz),
+    '👥 Jamoasi: ' + esc(d.xodim),
     '💰 Oylik aylanma: ' + esc(d.pul) + ' so‘m',
     '❗️ Muammosi: ' + esc(d.dard),
     d.hamjamiyat === 'ha' ? '⭐️ <b>Hamjamiyat haqida ham so‘ragan</b>' : null,
@@ -239,7 +251,7 @@ function mavzuOch() {
 
 /** 2-qadam. Guruhga va jadvalga sinov arizasi tushadi. */
 function sinov() {
-  const d = { id: 'YBM-SINOV', ism: 'Sinov Arizasi', tel: '+998901112233', tug: '01.01.2000', yosh: yoshHisobla('01.01.2000'), biz: '1–3 yil', rol: 'Egasi yoki asoschisi', soha: 'Savdo', hudud: 'Samarqand', pul: '50–150 mln', dard: 'Pul hisobi aniq emas', vaqt: 'Hozir', hamjamiyat: 'ha', rozilik: 'ha', test: true, status: 'Sinov', kelgan: Utilities.formatDate(new Date(), 'Asia/Tashkent', 'dd.MM.yyyy HH:mm') };
+  const d = { id: 'YBM-SINOV', ism: 'Sinov Arizasi', tel: '+998901112233', tug: '01.01.2000', yosh: yoshHisobla('01.01.2000'), biz: '1–3 yil', rol: 'Egasi yoki asoschisi', soha: 'Savdo', hudud: 'Samarqand', xodim: '5–10 kishi', pul: '50–150 mln', daraja: 'A', dard: 'Kassa uziladi, raqamlar aniq emas', vaqt: 'Hozir', hamjamiyat: 'ha', rozilik: 'ha', test: true, status: 'Sinov', kelgan: Utilities.formatDate(new Date(), 'Asia/Tashkent', 'dd.MM.yyyy HH:mm') };
   d.telegram = telegramga(d);
   console.log('Telegram: ' + d.telegram + ' | Jadval: ' + (jadvalga(d) ? 'ok' : 'ulanmagan'));
 }

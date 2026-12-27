@@ -29,6 +29,12 @@ Skriptni keyin o‘zgartirsangiz: **Deploy → Manage deployments → Edit → N
 | `pixel` | Meta piksel raqami |
 | `minAge`, `maxAge` | Yosh chegarasi. O‘zgarsa, skriptdagi `MIN_AGE`, `MAX_AGE` ham o‘zgarsin |
 
+## Lid darajasi
+
+Skript har arizaga daraja qo‘yadi: **A** (5+ xodim, 50 mln+ aylanma), **B** (2+ xodim, 30 mln+), **C** (qolganlar). Bu arizani to‘xtatmaydi, faqat kimga birinchi qo‘ng‘iroq qilishni ko‘rsatadi.
+
+## Sinash
+
 Ishlayotgan saytda formani sinash: manzil oxiriga `?test=1` qo‘shing. Ariza “Sinov” belgisi bilan keladi.
 
 ## Reklama havolasi
