@@ -24,7 +24,7 @@ const BIZ_OK = ['6 oy – 1 yil', '1–3 yil', '3 yildan ko‘p'];
 const ROL_OK = ['Egasi yoki asoschisi', 'Hammuassis', 'Direktor'];
 
 const COLUMNS = [
-  ['id', 'Ariza'], ['kelgan', 'Vaqt (Toshkent)'], ['status', 'Holat'], ['ism', 'Ism, familiya'], ['tel', 'Telefon'],
+  ['id', 'Ariza'], ['kelgan', 'Vaqt (Toshkent)'], ['status', 'Holat'], ['izoh', 'Menejer izohi'], ['ism', 'Ism, familiya'], ['tel', 'Telefon'],
   ['vaqt', 'Qo‘ng‘iroq vaqti'], ['yosh', 'Yosh'], ['tug', 'Tug‘ilgan sana'], ['biz', 'Biznes yoshi'], ['rol', 'Lavozim'],
   ['soha', 'Soha'], ['hudud', 'Hudud'], ['pul', 'Oylik aylanma, so‘m'], ['dard', 'Asosiy muammo'],
   ['hamjamiyat', 'Hamjamiyat haqida so‘radi'], ['rozilik', 'Rozilik'],
